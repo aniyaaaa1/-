@@ -1,0 +1,6 @@
+{
+  "name": "Weather & Music",
+  "description": "실시간 위치와 날씨에 어울리는 음악을 추천하고, 매일의 플레이리스트와 줄노트 다이어리를 보관하는 감성 뮤직 플랫폼",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

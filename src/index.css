@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-serif: "Fraunces", "Pretendard Variable", Georgia, serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0f172a;
+    color: #0f172a;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lined Diary Paper (줄칸) — exact 32px vertical rhythm matching textarea line-height */
+.diary-lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--diary-line-color, rgba(148, 163, 184, 0.38)) 31px,
+    var(--diary-line-color, rgba(148, 163, 184, 0.38)) 32px
+  );
+  background-position: 0 4px;
+  line-height: 32px;
+}
+
+/* Weather ambient particle animations (compositor-only: transform & opacity) */
+@keyframes rain-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-48px, 112vh, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snow-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(32px, 110vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes cloud-glide {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, 0, 0);
+  }
+}
+
+.animate-rain-drop {
+  animation: rain-fall linear infinite;
+}
+
+.animate-snow-flake {
+  animation: snow-drift linear infinite;
+}
+
+.animate-cloud-glide {
+  animation: cloud-glide 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rain-drop,
+  .animate-snow-flake,
+  .animate-cloud-glide {
+    animation: none !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
